@@ -109,15 +109,19 @@ export const PerspectiveScroll: React.FC = () => {
               <span className="text-zinc-400">CON POLÍTICAS RLS Y APIS EN NODE.JS Y PYTHON.</span>
             </div>
 
-            {/* Block 5: International Certifications */}
+            {/* Block 5: Tech Community, Hackathons & Certifications */}
             <div className="mb-10 sm:mb-14">
               <span className="text-zinc-500 block text-xs sm:text-base md:text-xl font-mono tracking-widest font-normal mb-2">
-                05 // CERTIFICACIONES GLOBALES
+                05 // COMUNIDAD TECH, HACKATHONS & CERTIFICACIONES
               </span>
-              <span className="text-neon">ANTHROPIC AI FLUENCY</span>{' '}
-              <span className="text-white">EN DESARROLLO ASISTIDO POR IA Y </span>
-              <span className="text-white">CIBERSEGURIDAD POR </span>
-              <span className="text-neon">IBM & BANCO SANTANDER</span>.
+              <span className="text-neon">HACKATHON INNOVA</span>,{' '}
+              <span className="text-white">DEVFEST CARACAS (GDG) Y </span>
+              <span className="text-neon">DEVIN AI POR COGNITION</span>.
+              <br />
+              <span className="text-zinc-300">CERTIFICADO POR </span>
+              <span className="text-white">ANTHROPIC AI</span>{' '}
+              <span className="text-zinc-300">E </span>
+              <span className="text-neon">IBM & SANTANDER</span>.
             </div>
 
             {/* Block 6: Manifesto & Closing Callsign */}
@@ -126,7 +130,7 @@ export const PerspectiveScroll: React.FC = () => {
                 // COMPROMISO DE INGENIERÍA
               </span>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-neon">
-                TRANSFORMANDO LÓGICA COMPLEJA EN PRODUCTOS DIGITALES ELEGANTE,
+                TRANSFORMANDO LÓGICA COMPLEJA EN PRODUCTOS DIGITALES ELEGANTES,
                 ESCALABLES Y OPERATIVOS.
               </span>
               <div className="mt-8 font-mono text-sm tracking-widest text-neon font-black">

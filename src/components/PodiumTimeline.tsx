@@ -18,7 +18,7 @@ export const PodiumTimeline: React.FC = () => {
             </h2>
           </div>
           <p className="font-space text-zinc-400 max-w-md text-sm sm:text-base leading-relaxed">
-            Evolución continua: formación universitaria en computación, certificaciones internacionales y proyectos puestos en producción.
+            Evolución continua: formación universitaria, hackathons, eventos de comunidad tech, certificaciones internacionales y proyectos en producción.
           </p>
         </div>
 

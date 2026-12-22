@@ -2,7 +2,7 @@
 
 Portafolio profesional interactivo de desarrollo web y móvil de alto rendimiento. Construido con una estética moderna de alto contraste, tipografía brutalista y experiencias interactivas en 3D.
 
-**Demo en vivo:** [https://mi-portafolio-eight-lyart.vercel.app](https://mi-portafolio-eight-lyart.vercel.app)
+**Demo en vivo:** [https://ejcbdev.vercel.app](https://ejcbdev.vercel.app)
 
 ---
 
@@ -22,7 +22,7 @@ Portafolio profesional interactivo de desarrollo web y móvil de alto rendimient
 - **Showreel Motion Graphics:** Animación procedural de 15 segundos sintetizada en tiempo real mediante Canvas y Web Audio API (cero descarga de archivos de video pesados).
 - **Proyectos Destacados:** Acordeón dinámico con inspección detallada, demos animadas y métricas de ingeniería.
 - **Skills & Ecosistema:** Carrusel modular con arquitectura de componentes desacoplados.
-- **Trayectoria Académica:** Formación universitaria en informática, certificaciones internacionales y certificaciones oficiales en IA y Ciberseguridad.
+- **Trayectoria & Comunidad Tech:** Formación universitaria en informática, participación en Hackathon Innova, DevFest Caracas (GDG), evento de Devin AI por Cognition y certificaciones internacionales en IA y Ciberseguridad.
 
 
 

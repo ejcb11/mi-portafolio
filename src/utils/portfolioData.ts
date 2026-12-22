@@ -52,7 +52,7 @@ export const PORTFOLIO_DATA = deepFreeze({
     tag: "EJCB",
     title: "SOFTWARE DEVELOPER & FULL STACK",
     tagline: "SOFTWARE DEVELOPER // FRONTEND & FULL STACK",
-    subheading: "TSU en Informática y estudiante del último año de Ingeniería en Informática (UPTAIET). Diseño y desarrollo aplicaciones web y móviles de alto rendimiento con React, Flutter, Node.js y Supabase, priorizando código limpio, diseño UI/UX y arquitecturas escalables.",
+    subheading: "Software Developer & Full Stack. TSU en Informática y estudiante del último año de Ingeniería en Informática (UPTAIET). Diseño y desarrollo aplicaciones web y móviles de alto rendimiento con React, Flutter, Node.js y Supabase, participando activamente en hackathons y eventos tech como DevFest Caracas y Devin AI.",
     location: "Colón, Táchira (Remoto)",
     email: decodeProtectedString("PzA5OGhqamwaPTc7MzZ0OTU3"),
     github: "https://github.com/ejcb11",
@@ -307,16 +307,16 @@ export const PORTFOLIO_DATA = deepFreeze({
       ]
     },
     {
-      period: "2023 — 2024",
-      role: "TÉCNICO SUPERIOR UNIVERSITARIO (TSU) EN INFORMÁTICA",
-      discipline: "INGENIERÍA DE SOFTWARE & BASES DE DATOS",
-      institution: "UPTAIET SEDE COLÓN",
-      location: "Táchira, Venezuela",
-      summary: "Obtención del título universitario de TSU en Informática con honores. Desarrollo de plataformas de mantenimiento como Clinimant y desarrollo de la tienda GearStore con arquitectura de componentes propios en React.",
+      period: "2025 — 2026",
+      role: "HACKATHONS & EVENTOS DE TECNOLOGÍA",
+      discipline: "COMUNIDAD TECH, INNOVACIÓN & IA",
+      institution: "HACKATHON INNOVA · GDG CARACAS · COGNITION",
+      location: "Caracas / Venezuela",
+      summary: "Participación activa en espacios de construcción intensiva de software, comunidades de desarrollo e innovación aplicada con agentes de inteligencia artificial.",
       highlights: [
-        "Obtención del título de Técnico Superior Universitario (TSU) en Informática.",
-        "Diseño e implementación del sistema Clinimant para gestión de equipos biomédicos con Node.js, Express y SQLite.",
-        "Construcción de GearStore utilizando una biblioteca propia de componentes interactivos en React."
+        "Participación en Hackathon Innova: desarrollo de soluciones tecnológicas en equipo bajo presión y metodologías ágiles.",
+        "Participación en DevFest Caracas (Google Developer Groups), fortaleciendo networking técnico y buenas prácticas modernas.",
+        "Participación en el evento de Devin AI organizado por Cognition, explorando flujos avanzados de ingeniería asistida por agentes de IA."
       ]
     },
     {
@@ -330,6 +330,19 @@ export const PORTFOLIO_DATA = deepFreeze({
         "AI Fluency: Framework & Foundations — Anthropic (2026).",
         "Fundamentos de Ciberseguridad — IBM / Santander Open Academy (2026).",
         "Cursor con Python: Desarrollo Inteligente con IA — Santander Open Academy (2026)."
+      ]
+    },
+    {
+      period: "2023 — 2024",
+      role: "TÉCNICO SUPERIOR UNIVERSITARIO (TSU) EN INFORMÁTICA",
+      discipline: "INGENIERÍA DE SOFTWARE & BASES DE DATOS",
+      institution: "UPTAIET SEDE COLÓN",
+      location: "Táchira, Venezuela",
+      summary: "Obtención del título universitario de TSU en Informática con honores. Desarrollo de plataformas de mantenimiento como Clinimant y desarrollo de la tienda GearStore con arquitectura de componentes propios en React.",
+      highlights: [
+        "Obtención del título de Técnico Superior Universitario (TSU) en Informática.",
+        "Diseño e implementación del sistema Clinimant para gestión de equipos biomédicos con Node.js, Express y SQLite.",
+        "Construcción de GearStore utilizando una biblioteca propia de componentes interactivos en React."
       ]
     }
   ] as ExperienceItem[],
