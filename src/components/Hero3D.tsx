@@ -5,6 +5,105 @@ interface Hero3DProps {
   onLoaded?: () => void;
 }
 
+const NOISE_GLSL = /* glsl */ `
+uniform float uTime;
+uniform float uAmp;
+uniform float uHover;
+uniform vec3 uPointer;
+
+vec4 lqPermute(vec4 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
+vec4 lqTaylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+float lqNoise(vec3 v) {
+  const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i = floor(v + dot(v, C.yyy));
+  vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz);
+  vec3 l = 1.0 - g;
+  vec3 i1 = min(g.xyz, l.zxy);
+  vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + C.xxx;
+  vec3 x2 = x0 - i2 + C.yyy;
+  vec3 x3 = x0 - D.yyy;
+  i = mod(i, 289.0);
+  vec4 p = lqPermute(lqPermute(lqPermute(
+    i.z + vec4(0.0, i1.z, i2.z, 1.0)) +
+    i.y + vec4(0.0, i1.y, i2.y, 1.0)) +
+    i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  float n_ = 1.0 / 7.0;
+  vec3 ns = n_ * D.wyz - D.xzx;
+  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+  vec4 x_ = floor(j * ns.z);
+  vec4 y_ = floor(j - 7.0 * x_);
+  vec4 x = x_ * ns.x + ns.yyyy;
+  vec4 y = y_ * ns.x + ns.yyyy;
+  vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy);
+  vec4 b1 = vec4(x.zw, y.zw);
+  vec4 s0 = floor(b0) * 2.0 + 1.0;
+  vec4 s1 = floor(b1) * 2.0 + 1.0;
+  vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+  vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+  vec3 p0 = vec3(a0.xy, h.x);
+  vec3 p1 = vec3(a0.zw, h.y);
+  vec3 p2 = vec3(a1.xy, h.z);
+  vec3 p3 = vec3(a1.zw, h.w);
+  vec4 norm = lqTaylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+  m = m * m;
+  return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+}
+
+vec3 lqDisplace(vec3 p) {
+  vec3 n = normalize(p);
+  float t = uTime;
+  float d = lqNoise(n * 0.85 + vec3(0.0, t * 0.2, t * 0.14)) * 0.3;
+  d += lqNoise(n * 1.9 - vec3(t * 0.26, 0.0, t * 0.16)) * 0.05;
+  float near = smoothstep(0.55, 1.0, dot(n, uPointer));
+  d += uHover * near * (0.22 + 0.07 * sin(dot(n, uPointer) * 34.0 - t * 5.0));
+  return p + n * d * uAmp;
+}
+`;
+
+// Procedural light studio, baked into an environment map (no HDR asset to download).
+const buildStudioEnvironment = (renderer: THREE.WebGLRenderer) => {
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color(0x101114);
+  const disposables: { dispose: () => void }[] = [];
+
+  const panel = (
+    color: number,
+    intensity: number,
+    size: [number, number],
+    position: [number, number, number]
+  ) => {
+    const geometry = new THREE.PlaneGeometry(size[0], size[1]);
+    const material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+    material.color.set(color).multiplyScalar(intensity);
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(...position);
+    mesh.lookAt(0, 0, 0);
+    studio.add(mesh);
+    disposables.push(geometry, material);
+  };
+
+  panel(0xffffff, 7, [12, 6], [0, 8, 3]);
+  panel(0xd2f532, 10, [3, 10], [-8, 1, 3]);
+  panel(0xd2f532, 5, [8, 1.5], [3, -7, 5]);
+  panel(0x5a8cff, 6, [3, 9], [8, 0, -2]);
+  panel(0xffffff, 3, [5, 5], [3, 3, 9]);
+  panel(0xffffff, 2.5, [12, 3], [0, -2, -9]);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const target = pmrem.fromScene(studio, 0.06);
+  pmrem.dispose();
+  disposables.forEach((item) => item.dispose());
+  return target;
+};
+
 export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
   const mountRef = useRef<HTMLDivElement>(null);
 
@@ -12,209 +111,163 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
     const container = mountRef.current;
     if (!container) return;
 
-    // SCENE, CAMERA, RENDERER
+    const isMobile = window.innerWidth < 768;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const scene = new THREE.Scene();
-    
-    // Increased FOV and z-distance to eliminate any canvas clipping
     const camera = new THREE.PerspectiveCamera(
       48,
       container.clientWidth / container.clientHeight,
       0.1,
-      1000
+      100
     );
     camera.position.z = 5.2;
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: true,
-      powerPreference: 'high-performance'
+      powerPreference: 'high-performance',
     });
-    const isMobile = window.innerWidth < 768;
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.75));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
-    // ROOT GROUP
+    const environment = buildStudioEnvironment(renderer);
+    scene.environment = environment.texture;
+
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // 1. MAIN CYBER SCULPTURE (Icosahedron / Tech Core)
-    const coreGeometry = new THREE.IcosahedronGeometry(1.22, 2);
-    
-    // Glossy metallic dark material
-    const coreMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x0f1115,
-      metalness: 0.9,
-      roughness: 0.15,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.1,
-      reflectivity: 1.0,
-      wireframe: false,
-    });
-    const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
-    rootGroup.add(coreMesh);
+    // LIQUID CHROME BODY
+    const uniforms = {
+      uTime: { value: 0 },
+      uAmp: { value: 1 },
+      uHover: { value: 0 },
+      uPointer: { value: new THREE.Vector3(0, 0, 1) },
+    };
 
-    // 2. NEON WIREFRAME OVERLAY (Electric Volt Color)
-    const wireframeGeometry = new THREE.IcosahedronGeometry(1.24, 2);
-    const wireframeMaterial = new THREE.MeshBasicMaterial({
-      color: 0xD2F532,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.45,
-    });
-    const wireframeMesh = new THREE.Mesh(wireframeGeometry, wireframeMaterial);
-    rootGroup.add(wireframeMesh);
-
-    // 3. INNER GLOWING NUCLEUS (Pulsing cyber core)
-    const nucleusGeometry = new THREE.OctahedronGeometry(0.68, 0);
-    const nucleusMaterial = new THREE.MeshBasicMaterial({
-      color: 0xD2F532,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.8,
-    });
-    const nucleusMesh = new THREE.Mesh(nucleusGeometry, nucleusMaterial);
-    rootGroup.add(nucleusMesh);
-
-    // 4. TELEMETRY ORBIT RINGS (Tuned radii for seamless full-frame visibility)
-    const ringGroup = new THREE.Group();
-    rootGroup.add(ringGroup);
-
-    // Ring 1 - Outer Volt Ring
-    const ring1Geo = new THREE.TorusGeometry(1.8, 0.012, 16, 100);
-    const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0xD2F532,
-      transparent: true,
-      opacity: 0.65,
-    });
-    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI / 3;
-    ringGroup.add(ring1);
-
-    // Ring 2 - Stealth Carbon Ring with ticks
-    const ring2Geo = new THREE.TorusGeometry(2.05, 0.008, 16, 100);
-    const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0x5a5e73,
-      transparent: true,
-      opacity: 0.45,
-    });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.y = Math.PI / 4;
-    ring2.rotation.x = -Math.PI / 5;
-    ringGroup.add(ring2);
-
-    // Ring 3 - Speed Ring
-    const ring3Geo = new THREE.TorusGeometry(1.55, 0.01, 16, 64, Math.PI * 1.4);
-    const ring3Mat = new THREE.MeshBasicMaterial({
+    const liquidGeometry = new THREE.IcosahedronGeometry(1.25, isMobile ? 28 : 56);
+    const liquidMaterial = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
-      transparent: true,
-      opacity: 0.4,
+      metalness: 1,
+      roughness: 0.04,
+      clearcoat: 1,
+      clearcoatRoughness: 0.02,
+      iridescence: 0.55,
+      iridescenceIOR: 1.6,
+      iridescenceThicknessMinimum: 120,
+      iridescenceThicknessMaximum: 520,
+      envMapIntensity: 1.25,
     });
-    const ring3 = new THREE.Mesh(ring3Geo, ring3Mat);
-    ring3.rotation.z = Math.PI / 6;
-    ringGroup.add(ring3);
+    liquidMaterial.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>\n${NOISE_GLSL}`)
+        .replace(
+          '#include <beginnormal_vertex>',
+          /* glsl */ `
+          vec3 lqN = normalize(position);
+          vec3 lqT = normalize(cross(lqN, abs(lqN.y) > 0.95 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0)));
+          vec3 lqB = cross(lqN, lqT);
+          float lqR = length(position);
+          vec3 lqPos = lqDisplace(position);
+          vec3 lqPosT = lqDisplace(normalize(lqN + lqT * 0.012) * lqR);
+          vec3 lqPosB = lqDisplace(normalize(lqN + lqB * 0.012) * lqR);
+          vec3 objectNormal = normalize(cross(lqPosT - lqPos, lqPosB - lqPos));
+          if (dot(objectNormal, lqN) < 0.0) objectNormal = -objectNormal;
+          `
+        )
+        .replace('#include <begin_vertex>', 'vec3 transformed = lqPos;');
+    };
+    const liquidMesh = new THREE.Mesh(liquidGeometry, liquidMaterial);
+    rootGroup.add(liquidMesh);
 
-    // 5. FLOATING CYBER TELEMETRY PARTICLES
-    const particleCount = 100;
-    const particlePositions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      const radius = 1.7 + Math.random() * 0.65;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-
-      particlePositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      particlePositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      particlePositions[i * 3 + 2] = radius * Math.cos(phi);
-    }
-    const particleGeometry = new THREE.BufferGeometry();
-    particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-    const particleMaterial = new THREE.PointsMaterial({
-      color: 0xD2F532,
-      size: 0.03,
-      transparent: true,
-      opacity: 0.65,
+    // CHROME DROPLETS
+    const dropletGeometry = new THREE.SphereGeometry(1, 48, 48);
+    const dropletMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      metalness: 1,
+      roughness: 0.03,
+      envMapIntensity: 1.25,
     });
-    const particles = new THREE.Points(particleGeometry, particleMaterial);
-    rootGroup.add(particles);
+    const droplets = [
+      { radius: 0.2, orbit: 2.05, speed: 0.42, phase: 0.4, tilt: 0.5 },
+      { radius: 0.12, orbit: 1.85, speed: -0.6, phase: 2.3, tilt: -0.9 },
+      { radius: 0.3, orbit: 2.2, speed: 0.27, phase: 4.1, tilt: 1.3 },
+      { radius: 0.08, orbit: 2.35, speed: 0.75, phase: 5.4, tilt: -0.3 },
+      { radius: 0.15, orbit: 1.95, speed: -0.34, phase: 1.2, tilt: 2.1 },
+    ].map((config) => {
+      const mesh = new THREE.Mesh(dropletGeometry, dropletMaterial);
+      mesh.scale.setScalar(config.radius);
+      rootGroup.add(mesh);
+      return { mesh, ...config };
+    });
 
-    // LIGHTING
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
-    scene.add(ambientLight);
+    const placeDroplets = (time: number) => {
+      droplets.forEach(({ mesh, orbit, speed, phase, tilt }) => {
+        const angle = time * speed + phase;
+        const x = Math.cos(angle) * orbit;
+        const z = Math.sin(angle) * orbit;
+        mesh.position.set(
+          x * Math.cos(tilt),
+          x * Math.sin(tilt) + Math.sin(time * 0.9 + phase) * 0.12,
+          z
+        );
+      });
+    };
 
-    const dirLight1 = new THREE.DirectionalLight(0xD2F532, 2.5);
-    dirLight1.position.set(4, 5, 4);
-    scene.add(dirLight1);
+    // POINTER
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    const hitSphere = new THREE.Sphere(new THREE.Vector3(), 1.55);
+    const hitPoint = new THREE.Vector3();
+    const pointerTarget = new THREE.Vector3(0, 0, 1);
+    let hoverTarget = 0;
+    let parallaxX = 0;
+    let parallaxY = 0;
+    let isVisible = true;
+    let needsFrame = true;
 
-    const dirLight2 = new THREE.DirectionalLight(0x4080ff, 1.8);
-    dirLight2.position.set(-4, -3, -2);
-    scene.add(dirLight2);
-
-    const pointLight = new THREE.PointLight(0xD2F532, 3, 10);
-    pointLight.position.set(0, 0, 0);
-    scene.add(pointLight);
-
-    // MOUSE INTERACTION & SMOOTH EASING
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetRotationX = 0;
-    let targetRotationY = 0;
-    let isDragging = false;
-    let previousMousePosition = { x: 0, y: 0 };
-
-    const handleMouseMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
       if (!isVisible) return;
-      const x = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
-      const y = -((e.clientY / (window.innerHeight || 1)) * 2 - 1);
-      mouseX = x;
-      mouseY = y;
+      const rect = container.getBoundingClientRect();
+      pointerNdc.set(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -(((e.clientY - rect.top) / rect.height) * 2 - 1)
+      );
+      parallaxX = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
+      parallaxY = (e.clientY / (window.innerHeight || 1)) * 2 - 1;
 
-      if (isDragging) {
-        const deltaMove = {
-          x: e.clientX - previousMousePosition.x,
-          y: e.clientY - previousMousePosition.y,
-        };
-
-        rootGroup.rotation.y += deltaMove.x * 0.008;
-        rootGroup.rotation.x += deltaMove.y * 0.008;
-
-        previousMousePosition = {
-          x: e.clientX,
-          y: e.clientY,
-        };
+      raycaster.setFromCamera(pointerNdc, camera);
+      if (raycaster.ray.intersectSphere(hitSphere, hitPoint)) {
+        pointerTarget.copy(rootGroup.worldToLocal(hitPoint)).normalize();
+        hoverTarget = 1;
+      } else {
+        hoverTarget = 0;
       }
+      needsFrame = true;
     };
-
-    const handleMouseDown = (e: MouseEvent) => {
-      isDragging = true;
-      previousMousePosition = {
-        x: e.clientX,
-        y: e.clientY,
-      };
+    const handlePointerLeave = () => {
+      hoverTarget = 0;
     };
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.addEventListener('pointerleave', handlePointerLeave);
 
-    const handleMouseUp = () => {
-      isDragging = false;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mouseup', handleMouseUp, { passive: true });
-    container.addEventListener('mousedown', handleMouseDown, { passive: true });
-
-    // RESIZE LISTENER
     const handleResize = () => {
-      if (!container) return;
       camera.aspect = container.clientWidth / container.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(container.clientWidth, container.clientHeight);
+      needsFrame = true;
     };
     window.addEventListener('resize', handleResize, { passive: true });
 
     // ANIMATION LOOP
     let animationFrameId = 0;
     let lastTime = performance.now();
-    let isVisible = true;
+    let elapsed = reducedMotion ? 4 : 0;
+    let intro = reducedMotion ? 1 : 0;
 
     const animate = (currentTime: number = performance.now()) => {
       if (!isVisible) {
@@ -226,30 +279,24 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
       const delta = Math.min((currentTime - lastTime) * 0.001, 0.1);
       lastTime = currentTime;
 
-      // Gentle continuous rotation
-      if (!isDragging) {
-        targetRotationY = mouseX * 0.8;
-        targetRotationX = -mouseY * 0.6;
-        rootGroup.rotation.y += (targetRotationY - rootGroup.rotation.y) * 0.05;
-        rootGroup.rotation.x += (targetRotationX - rootGroup.rotation.x) * 0.05;
+      if (reducedMotion) {
+        if (!needsFrame) return;
+        needsFrame = false;
+      } else {
+        elapsed += delta;
+        intro = Math.min(1, intro + delta * 0.7);
+        rootGroup.rotation.y += (parallaxX * 0.5 - rootGroup.rotation.y) * 0.05;
+        rootGroup.rotation.x += (parallaxY * 0.35 - rootGroup.rotation.x) * 0.05;
+        liquidMesh.rotation.y += delta * 0.12;
+        uniforms.uHover.value += (hoverTarget - uniforms.uHover.value) * 0.08;
+        uniforms.uPointer.value.lerp(pointerTarget, 0.12).normalize();
       }
 
-      // Self-rotation of inner components
-      coreMesh.rotation.y += delta * 0.25;
-      wireframeMesh.rotation.y += delta * 0.25;
-      wireframeMesh.rotation.x += delta * 0.1;
-
-      nucleusMesh.rotation.y -= delta * 0.6;
-      nucleusMesh.rotation.z += delta * 0.4;
-
-      // Orbit rings rotation
-      ring1.rotation.z += delta * 0.5;
-      ring2.rotation.y += delta * 0.35;
-      ring3.rotation.z -= delta * 0.7;
-
-      // Particles rotation & shimmer
-      particles.rotation.y += delta * 0.1;
-      particles.rotation.x -= delta * 0.05;
+      const eased = 1 - Math.pow(1 - intro, 3);
+      rootGroup.scale.setScalar(0.6 + eased * 0.4);
+      uniforms.uAmp.value = 2.4 - eased * 1.4;
+      uniforms.uTime.value = elapsed;
+      placeDroplets(elapsed);
 
       renderer.render(scene, camera);
     };
@@ -259,6 +306,7 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
         isVisible = entry.isIntersecting;
         if (isVisible && !animationFrameId) {
           lastTime = performance.now();
+          needsFrame = true;
           animationFrameId = requestAnimationFrame(animate);
         }
       },
@@ -275,29 +323,25 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
     return () => {
       cancelAnimationFrame(animationFrameId);
       visibilityObserver.disconnect();
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('resize', handleResize);
-      container.removeEventListener('mousedown', handleMouseDown);
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
+      environment.dispose();
+      liquidGeometry.dispose();
+      liquidMaterial.dispose();
+      dropletGeometry.dispose();
+      dropletMaterial.dispose();
       renderer.dispose();
-      coreGeometry.dispose();
-      coreMaterial.dispose();
-      wireframeGeometry.dispose();
-      wireframeMaterial.dispose();
-      ring1Geo.dispose();
-      ring2Geo.dispose();
-      ring3Geo.dispose();
-      particleGeometry.dispose();
-      particleMaterial.dispose();
     };
   }, [onLoaded]);
 
   return (
-    <div 
-      className="relative w-full h-[320px] sm:h-[460px] lg:h-[620px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none overflow-visible"
+    <div
+      aria-hidden="true"
+      className="relative w-full h-[320px] sm:h-[460px] lg:h-[620px] flex items-center justify-center select-none overflow-visible"
     >
       {/* 3D WebGL Canvas Mount */}
       <div ref={mountRef} className="absolute inset-0 w-full h-full flex items-center justify-center overflow-visible" />
