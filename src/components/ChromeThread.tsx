@@ -125,6 +125,7 @@ export const ChromeThread: React.FC = () => {
       const tail = current - visible;
       if (visible < 2) {
         shapes.forEach((shape) => shape.setAttribute('d', ''));
+        glintPath.setAttribute('d', '');
         beads.forEach((bead) => bead.setAttribute('r', '0'));
         return;
       }
