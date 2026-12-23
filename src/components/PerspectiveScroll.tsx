@@ -69,7 +69,7 @@ export const PerspectiveScroll: React.FC = () => {
             transform,
             willChange: 'transform',
           }}
-          className="w-full max-w-5xl px-6 sm:px-8 text-center font-syne font-black text-[clamp(1.2rem,5.6vw,1.65rem)] sm:text-4xl md:text-5xl lg:text-6xl leading-[1.18] tracking-tight uppercase break-words"
+          className="w-full max-w-5xl px-6 sm:px-8 text-center font-syne font-black text-[clamp(1.1rem,5vw,1.65rem)] sm:text-4xl md:text-5xl lg:text-6xl leading-[1.18] tracking-tight uppercase break-words"
         >
             {/* Block 1: Identity & Engineering */}
             <div className="mb-10 sm:mb-14">
