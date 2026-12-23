@@ -242,7 +242,6 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
 
       raycaster.setFromCamera(pointerNdc, camera);
       if (raycaster.ray.intersectSphere(hitSphere, hitPoint)) {
-        pointerTarget.copy(rootGroup.worldToLocal(hitPoint)).normalize();
         hoverTarget = 1;
       } else {
         hoverTarget = 0;
@@ -289,6 +288,11 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
         rootGroup.rotation.x += (parallaxY * 0.35 - rootGroup.rotation.x) * 0.05;
         liquidMesh.rotation.y += delta * 0.12;
         uniforms.uHover.value += (hoverTarget - uniforms.uHover.value) * 0.08;
+        if (hoverTarget) {
+          // Re-project every frame: the mesh keeps spinning under a still cursor.
+          pointerTarget.copy(hitPoint);
+          liquidMesh.worldToLocal(pointerTarget).normalize();
+        }
         uniforms.uPointer.value.lerp(pointerTarget, 0.12).normalize();
       }
 
