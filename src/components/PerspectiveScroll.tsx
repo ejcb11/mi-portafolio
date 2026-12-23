@@ -17,8 +17,11 @@ export const PerspectiveScroll: React.FC = () => {
   });
 
   // Calculate dynamic vertical crawl across the 3D perspective field
-  // Narrow screens get a flatter, deeper stage so lines stay inside the viewport.
-  const [compact] = useState(() => window.innerWidth < 640);
+  // Narrow portrait screens get a flatter, deeper stage so lines stay inside the viewport.
+  // The shorter start offset assumes a tall viewport, so landscape keeps the default stage.
+  const [compact] = useState(
+    () => window.innerWidth < 640 && window.innerHeight > window.innerWidth
+  );
   const yMotionValue = useTransform(scrollYProgress, [0, 1], compact ? [330, -640] : [480, -580]);
   const tilt = compact ? 18 : 26;
   const transform = useMotionTemplate`rotateX(${tilt}deg) translate3d(0px, ${yMotionValue}px, 0px)`;
