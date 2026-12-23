@@ -153,7 +153,7 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               aria-label="X de Eduardo Contreras"
               title="X"
-              className="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
+              className="hidden lg:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
             >
               <TwitterIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
@@ -164,7 +164,7 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               aria-label="Instagram de Eduardo Contreras"
               title="Instagram"
-              className="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
+              className="hidden lg:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
             >
               <InstagramIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
@@ -183,7 +183,7 @@ export const Navbar: React.FC = () => {
 
       {/* MOBILE FLYOUT MENU */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-dark-surface/98 backdrop-blur-xl border-b border-dark-border px-6 py-6 transition-all animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="md:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-dark-surface/98 backdrop-blur-xl border-b border-dark-border px-6 py-6 transition-all animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="flex flex-col gap-2">
             <div className="pb-3 border-b border-dark-border text-xs font-mono text-zinc-400">
               NAVEGACIÓN
