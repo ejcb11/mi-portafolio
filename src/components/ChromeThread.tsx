@@ -1,11 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 
 const SAMPLES = 480;
+const NECK = 260;
+const PINCH = 180;
 
 /**
- * A strand of liquid chrome that leaves the hero figure and is drawn down the page as the user
- * scrolls. It lives between section backgrounds and section content: sections marked with
- * `data-thread-cover` sit above it, so the strand dives behind them and resurfaces below.
+ * A drop of liquid chrome that stretches out of the hero figure, pinches off and falls down the
+ * page as the user scrolls; scrolling back up reels it into the figure again. It lives between section backgrounds and section content: sections marked with
+ * `data-thread-cover` sit above it, so the drop dives behind them and resurfaces below.
  */
 export const ChromeThread: React.FC = () => {
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -24,6 +26,7 @@ export const ChromeThread: React.FC = () => {
     let table: { y: number; length: number }[] = [];
     let totalLength = 0;
     let startY = 0;
+    let drop = 0;
     let current = 0;
     let frame = 0;
 
@@ -35,6 +38,7 @@ export const ChromeThread: React.FC = () => {
       const narrow = width < 640;
       const edge = narrow ? 0.1 : 0.06;
       const thickness = narrow ? 5 : 11;
+      drop = narrow ? 110 : 190;
 
       const source = main.querySelector<HTMLElement>('[data-thread-source]');
       const sourceRect = source?.getBoundingClientRect();
@@ -71,7 +75,7 @@ export const ChromeThread: React.FC = () => {
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
       svg.style.height = `${height}px`;
       svg.style.setProperty('--thread-width', `${thickness}px`);
-      head.style.setProperty('--thread-head', `${thickness * 0.95}px`);
+      head.style.setProperty('--thread-head', `${thickness * 1.25}px`);
       strokes.forEach((stroke) => stroke.setAttribute('d', d));
 
       totalLength = measure.getTotalLength();
@@ -81,9 +85,6 @@ export const ChromeThread: React.FC = () => {
         table.push({ y: measure.getPointAtLength(length).y, length });
       }
       startY = points[0][1];
-      strokes.forEach((stroke) => {
-        stroke.style.strokeDasharray = `${totalLength}`;
-      });
       current = targetLength();
       draw();
     };
@@ -111,9 +112,14 @@ export const ChromeThread: React.FC = () => {
     };
 
     const draw = () => {
-      const offset = `${totalLength - current}`;
+      // The strand stretches out of the figure up to NECK, then pinches off: its tail leaves the
+      // figure and the strand contracts into a falling drop of length `drop`.
+      const pinch = Math.min(Math.max((current - NECK) / PINCH, 0), 1);
+      const visible = Math.min(current, drop + (NECK - drop) * (1 - pinch) ** 2);
+      const tail = current - visible;
       strokes.forEach((stroke) => {
-        stroke.style.strokeDashoffset = offset;
+        stroke.style.strokeDasharray = `${visible} ${totalLength}`;
+        stroke.style.strokeDashoffset = `${-tail}`;
       });
       const tip = measure.getPointAtLength(current);
       head.setAttribute('transform', `translate(${tip.x} ${tip.y})`);
