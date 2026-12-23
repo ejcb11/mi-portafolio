@@ -192,7 +192,8 @@ export const BlackHoleSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[520px] sm:h-[640px] lg:h-[820px] bg-black border-b border-dark-border overflow-hidden select-none cursor-pointer"
+      data-thread-cover
+      className="relative z-[2] w-full h-[520px] sm:h-[640px] lg:h-[820px] bg-black border-b border-dark-border overflow-hidden select-none cursor-pointer"
     >
       <div ref={mountRef} aria-hidden="true" className="absolute inset-0" />
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-dark-bg to-transparent pointer-events-none" />

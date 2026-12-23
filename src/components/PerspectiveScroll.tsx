@@ -30,7 +30,8 @@ export const PerspectiveScroll: React.FC = () => {
     <section
       ref={targetRef}
       id="perspective-manifesto"
-      className="relative z-0 h-[190vh] sm:h-[200vh] md:h-[230vh] w-full bg-dark-bg text-white border-b border-dark-border select-none"
+      data-thread-cover
+      className="relative z-[2] h-[190vh] sm:h-[200vh] md:h-[230vh] w-full bg-dark-bg text-white border-b border-dark-border select-none"
     >
       {/* STICKY 3D PERSPECTIVE STAGE */}
       <div

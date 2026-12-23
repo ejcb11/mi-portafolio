@@ -1274,7 +1274,7 @@ export const ShowreelSection: React.FC = () => {
   return (
     <section className="py-16 md:py-24 bg-dark-bg border-b border-dark-border select-none">
       {/* 75% of the window width (desktop), responsive on smaller viewports */}
-      <div className="w-full max-w-[94vw] lg:max-w-[75vw] mx-auto">
+      <div className="relative z-10 w-full max-w-[94vw] lg:max-w-[75vw] mx-auto">
         <div
           ref={containerRef}
           className="relative w-full aspect-[1280/656] bg-black rounded-xl overflow-hidden border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.8)] group"

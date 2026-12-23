@@ -12,6 +12,7 @@ import { PodiumTimeline } from './components/PodiumTimeline';
 import { ShowreelSection } from './components/ShowreelSection';
 import { Footer } from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
+import { ChromeThread } from './components/ChromeThread';
 import { ScrollExperience } from './components/ScrollExperience';
 
 export function App() {
@@ -29,7 +30,7 @@ export function App() {
       <Navbar />
       <ScrollExperience />
 
-      <main>
+      <main className="relative">
         {/* Integrated Hero: Typography + 3D WebGL Core */}
         <Hero />
 
@@ -56,6 +57,7 @@ export function App() {
 
         {/* 15s Motion Graphics Showreel (Classic Player, 75% Window Width) */}
         <ShowreelSection />
+        <ChromeThread />
       </main>
 
       {/* Footer */}

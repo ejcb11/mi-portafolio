@@ -25,7 +25,7 @@ export const Projects: React.FC = () => {
 
   return (
     <section id="projects" className="py-20 sm:py-24 bg-dark-surface relative border-b border-dark-border select-none">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         
         {/* HEADER SECTION (Clean, without filters or redundant badges) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">

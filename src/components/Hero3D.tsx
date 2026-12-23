@@ -347,6 +347,7 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
   return (
     <div
       aria-hidden="true"
+      data-thread-source
       className="relative w-full h-[250px] sm:h-[460px] lg:h-[620px] flex items-center justify-center select-none overflow-visible"
     >
       {/* 3D WebGL Canvas Mount */}
