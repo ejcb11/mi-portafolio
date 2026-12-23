@@ -106,6 +106,8 @@ const buildStudioEnvironment = (renderer: THREE.WebGLRenderer) => {
   return target;
 };
 
+const QUALITY_SCALES = [1, 0.8, 0.65, 0.5];
+
 export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
   const mountRef = useRef<HTMLDivElement>(null);
 
@@ -131,7 +133,9 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
       powerPreference: 'high-performance',
     });
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.75));
+    const basePixelRatio = Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.75);
+    let quality = 0;
+    renderer.setPixelRatio(basePixelRatio);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
@@ -269,6 +273,8 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
     let lastTime = performance.now();
     let elapsed = reducedMotion ? 4 : 0;
     let intro = reducedMotion ? 1 : 0;
+    let slowFrames = 0;
+    let sampledFrames = 0;
 
     const animate = (currentTime: number = performance.now()) => {
       if (!isVisible) {
@@ -277,7 +283,8 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
       }
       animationFrameId = requestAnimationFrame(animate);
 
-      const delta = Math.min((currentTime - lastTime) * 0.001, 0.1);
+      const frameMs = currentTime - lastTime;
+      const delta = Math.min(frameMs * 0.001, 0.1);
       lastTime = currentTime;
 
       if (reducedMotion) {
@@ -296,6 +303,18 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
           liquidMesh.worldToLocal(pointerTarget).normalize();
         }
         uniforms.uPointer.value.lerp(pointerTarget, 0.12).normalize();
+
+        // Adaptive quality: drop resolution while frames stay above ~24 ms.
+        sampledFrames += 1;
+        if (frameMs > 24) slowFrames += 1;
+        if (sampledFrames >= 45) {
+          if (slowFrames > 22 && quality < QUALITY_SCALES.length - 1) {
+            quality += 1;
+            renderer.setPixelRatio(basePixelRatio * QUALITY_SCALES[quality]);
+          }
+          sampledFrames = 0;
+          slowFrames = 0;
+        }
       }
 
       const eased = 1 - Math.pow(1 - intro, 3);
@@ -312,6 +331,8 @@ export const Hero3D: React.FC<Hero3DProps> = ({ onLoaded }) => {
         isVisible = entry.isIntersecting;
         if (isVisible && !animationFrameId) {
           lastTime = performance.now();
+          sampledFrames = 0;
+          slowFrames = 0;
           needsFrame = true;
           animationFrameId = requestAnimationFrame(animate);
         }

@@ -6,14 +6,16 @@ export const ShowreelSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sliderRef = useRef<HTMLInputElement | null>(null);
   const timeDisplayRef = useRef<HTMLSpanElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const [volume, setVolume] = useState(0.85);
   const [isMuted, setIsMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const timeRef = useRef(0);
   const prevTimeRef = useRef(-1);
-  const playingRef = useRef(true);
+  const playingRef = useRef(isPlaying);
   const mutedRef = useRef(false);
   const volumeRef = useRef(0.85);
   const scrubbingRef = useRef(false);
