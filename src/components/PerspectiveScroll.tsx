@@ -22,7 +22,19 @@ export const PerspectiveScroll: React.FC = () => {
   const [compact] = useState(
     () => window.innerWidth < 640 && window.innerHeight > window.innerWidth
   );
-  const yMotionValue = useTransform(scrollYProgress, [0, 1], compact ? [330, -640] : [480, -580]);
+  const crawlRef = useRef<HTMLDivElement | null>(null);
+  const yMotionValue = useTransform(scrollYProgress, (progress) => {
+    let from = compact ? 330 : 480;
+    let to = compact ? -640 : -580;
+    // On short viewports (phones in landscape) the text is far taller than the stage, so the
+    // fixed offsets start the crawl past its first blocks. Derive them from the text height.
+    if (crawlRef.current && window.innerHeight < 520) {
+      const half = crawlRef.current.offsetHeight / 2;
+      from = half + 40;
+      to = -half - 40;
+    }
+    return from + (to - from) * progress;
+  });
   const tilt = compact ? 18 : 26;
   const transform = useMotionTemplate`rotateX(${tilt}deg) translate3d(0px, ${yMotionValue}px, 0px)`;
 
@@ -52,6 +64,7 @@ export const PerspectiveScroll: React.FC = () => {
 
         {/* 3D CRAWLING TEXT MATRIX (Single GPU texture layer) */}
         <motion.div
+          ref={crawlRef}
           style={{
             transform,
             willChange: 'transform',
