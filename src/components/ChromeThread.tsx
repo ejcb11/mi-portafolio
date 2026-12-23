@@ -29,7 +29,7 @@ export const ChromeThread: React.FC = () => {
 
     const build = () => {
       const width = main.clientWidth;
-      const height = main.scrollHeight;
+      const height = main.offsetHeight;
       const mainTop = main.getBoundingClientRect().top;
       const viewport = window.innerHeight;
       const narrow = width < 640;
