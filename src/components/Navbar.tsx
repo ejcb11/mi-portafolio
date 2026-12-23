@@ -103,7 +103,7 @@ export const Navbar: React.FC = () => {
           </a>
 
           {/* DYNAMIC CAPSULE NAV LINKS */}
-          <nav className="hidden md:flex items-center gap-1 bg-dark-surface/90 backdrop-blur-md px-2 py-1.5 rounded-full border border-dark-border/80 shadow-inner">
+          <nav className="hidden min-[1100px]:flex items-center gap-1 bg-dark-surface/90 backdrop-blur-md px-2 py-1.5 rounded-full border border-dark-border/80 shadow-inner">
             {navLinks.map((link) => {
               const isActive = activeSection === link.targetId;
               return (
@@ -153,7 +153,7 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               aria-label="X de Eduardo Contreras"
               title="X"
-              className="hidden lg:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
+              className="hidden md:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
             >
               <TwitterIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
@@ -164,7 +164,7 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               aria-label="Instagram de Eduardo Contreras"
               title="Instagram"
-              className="hidden lg:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
+              className="hidden md:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
             >
               <InstagramIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
@@ -172,7 +172,7 @@ export const Navbar: React.FC = () => {
             {/* Mobile menu trigger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 bg-dark-card border border-dark-border text-zinc-300 hover:text-white rounded-lg transition-colors ml-1"
+              className="min-[1100px]:hidden p-2 bg-dark-card border border-dark-border text-zinc-300 hover:text-white rounded-lg transition-colors ml-1"
               aria-label="Abrir menú"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -183,7 +183,7 @@ export const Navbar: React.FC = () => {
 
       {/* MOBILE FLYOUT MENU */}
       {mobileMenuOpen && (
-        <div className="md:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-dark-surface/98 backdrop-blur-xl border-b border-dark-border px-6 py-6 transition-all animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="min-[1100px]:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-dark-surface/98 backdrop-blur-xl border-b border-dark-border px-6 py-6 transition-all animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="flex flex-col gap-2">
             <div className="pb-3 border-b border-dark-border text-xs font-mono text-zinc-400">
               NAVEGACIÓN
