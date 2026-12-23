@@ -86,17 +86,17 @@ export const Navbar: React.FC = () => {
           {/* BRAND / LOGO */}
           <a 
             href="#" 
-            className="group flex items-center gap-3 text-white transition-transform active:scale-95"
+            className="group flex items-center gap-2.5 sm:gap-3 min-w-0 text-white transition-transform active:scale-95"
             aria-label="Eduardo Contreras - Inicio"
           >
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(150, 120, 255,0.4)] group-hover:scale-105">
+            <div className="relative shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] group-hover:scale-105">
               <BrandLogo className="w-full h-full" />
             </div>
-            <div className="flex flex-col">
-              <div className="font-mono text-[11px] tracking-wider text-neon">
+            <div className="flex flex-col min-w-0">
+              <div className="font-mono text-[10px] sm:text-[11px] tracking-wider text-neon whitespace-nowrap">
                 SOFTWARE DEVELOPER
               </div>
-              <span className="font-syne font-black text-sm tracking-widest text-zinc-200 group-hover:text-white transition-colors">
+              <span className="font-syne font-black text-[11px] min-[400px]:text-xs sm:text-sm tracking-wider sm:tracking-widest whitespace-nowrap text-zinc-200 group-hover:text-white transition-colors">
                 {PORTFOLIO_DATA.driver.firstName} {PORTFOLIO_DATA.driver.lastName}
               </span>
             </div>
@@ -113,7 +113,7 @@ export const Navbar: React.FC = () => {
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={`relative px-4 py-1.5 font-mono text-xs tracking-wider font-semibold rounded-full transition-all duration-300 ${
                     isActive 
-                      ? 'text-black bg-neon shadow-[0_0_20px_rgba(150, 120, 255,0.5)] font-bold scale-105' 
+                      ? 'text-black bg-neon shadow-[0_0_20px_rgba(150,120,255,0.5)] font-bold scale-105' 
                       : 'text-zinc-400 hover:text-white hover:bg-dark-card/80'
                   }`}
                 >
@@ -131,7 +131,7 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               aria-label="GitHub de Eduardo Contreras"
               title="GitHub"
-              className="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150, 120, 255,0.4)] active:scale-95"
+              className="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
             >
               <GithubIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
@@ -142,7 +142,7 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               aria-label="LinkedIn de Eduardo Contreras"
               title="LinkedIn"
-              className="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150, 120, 255,0.4)] active:scale-95"
+              className="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
             >
               <LinkedinIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>

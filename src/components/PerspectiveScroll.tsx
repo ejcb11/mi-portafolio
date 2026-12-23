@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   motion,
   useMotionTemplate,
@@ -17,20 +17,23 @@ export const PerspectiveScroll: React.FC = () => {
   });
 
   // Calculate dynamic vertical crawl across the 3D perspective field
-  const yMotionValue = useTransform(scrollYProgress, [0, 1], [480, -580]);
-  const transform = useMotionTemplate`rotateX(26deg) translate3d(0px, ${yMotionValue}px, 0px)`;
+  // Narrow screens get a flatter, deeper stage so lines stay inside the viewport.
+  const [compact] = useState(() => window.innerWidth < 640);
+  const yMotionValue = useTransform(scrollYProgress, [0, 1], compact ? [330, -640] : [480, -580]);
+  const tilt = compact ? 18 : 26;
+  const transform = useMotionTemplate`rotateX(${tilt}deg) translate3d(0px, ${yMotionValue}px, 0px)`;
 
   return (
     <section
       ref={targetRef}
       id="perspective-manifesto"
-      className="relative z-0 h-[165vh] sm:h-[200vh] md:h-[230vh] w-full bg-dark-bg text-white border-b border-dark-border select-none"
+      className="relative z-0 h-[190vh] sm:h-[200vh] md:h-[230vh] w-full bg-dark-bg text-white border-b border-dark-border select-none"
     >
       {/* STICKY 3D PERSPECTIVE STAGE */}
       <div
         className="sticky top-0 mx-auto flex h-screen w-full items-center justify-center bg-dark-bg py-12 sm:py-20 overflow-hidden"
         style={{
-          perspective: '260px',
+          perspective: compact ? '520px' : '260px',
         }}
       >
         {/* Top horizon fade */}
@@ -49,7 +52,7 @@ export const PerspectiveScroll: React.FC = () => {
             transform,
             willChange: 'transform',
           }}
-          className="w-full max-w-5xl px-6 sm:px-8 text-center font-syne font-black text-[clamp(1.05rem,4.5vw,1.65rem)] sm:text-4xl md:text-5xl lg:text-6xl leading-[1.18] tracking-tight uppercase break-words"
+          className="w-full max-w-5xl px-6 sm:px-8 text-center font-syne font-black text-[clamp(1.2rem,5.6vw,1.65rem)] sm:text-4xl md:text-5xl lg:text-6xl leading-[1.18] tracking-tight uppercase break-words"
         >
             {/* Block 1: Identity & Engineering */}
             <div className="mb-10 sm:mb-14">

@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
           
           {/* LOGO & CALLSIGN */}
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(150, 120, 255,0.2)] border border-dark-border hover:border-neon transition-all">
+            <div className="w-12 h-12 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(150,120,255,0.2)] border border-dark-border hover:border-neon transition-all">
               <BrandLogo className="w-full h-full" />
             </div>
             <div>

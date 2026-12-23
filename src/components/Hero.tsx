@@ -6,7 +6,7 @@ import { GithubIcon, LinkedinIcon } from './Icons';
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative min-h-[90vh] pt-24 pb-12 flex flex-col justify-between overflow-hidden bg-grid-pattern">
+    <section className="relative min-h-[90vh] pt-20 sm:pt-24 pb-10 sm:pb-12 flex flex-col justify-between overflow-hidden bg-grid-pattern">
       {/* Ambient background glows (zero-cost radial gradients instead of GPU-heavy blur filters) */}
       <div
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[550px] pointer-events-none"
@@ -23,13 +23,13 @@ export const Hero: React.FC = () => {
 
       {/* HOMOGENEOUS HERO CANVAS */}
       <div className="max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-8 my-auto relative z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-0 lg:gap-8">
           
           {/* LEFT: BALANCED TYPOGRAPHY & OVERVIEW */}
-          <div className="w-full lg:w-1/2 flex flex-col z-20">
+          <div className="w-full lg:w-1/2 flex flex-col z-20 -mt-6 sm:mt-0">
             
             {/* NAME WITH BALANCED PROPORTIONS */}
-            <h1 className="font-syne font-black tracking-tight uppercase text-white leading-[0.98] text-[clamp(1.75rem,7.5vw,2.6rem)] sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl mb-6 select-none pr-1">
+            <h1 className="font-syne font-black tracking-tight uppercase text-white leading-[0.98] text-[clamp(1.75rem,8.4vw,3rem)] sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl mb-4 sm:mb-6 select-none pr-1">
               <span className="inline-block pr-1">{PORTFOLIO_DATA.driver.firstName}</span>
               <br />
               <span className="inline-block pr-2 text-transparent bg-clip-text bg-gradient-to-r from-neon via-white to-zinc-400 text-neon-glow">
@@ -43,10 +43,10 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* ACTION BUTTONS */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-3 bg-neon hover:bg-neon-hover text-black px-6 sm:px-7 py-3 sm:py-3.5 font-syne font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 cut-corner-br hover:shadow-[0_0_30px_rgb(var(--neon) / 0.5)] active:scale-95"
+                className="group col-span-2 inline-flex items-center justify-between sm:justify-start gap-3 bg-neon hover:bg-neon-hover text-black px-6 sm:px-7 py-3 sm:py-3.5 font-syne font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 cut-corner-br hover:shadow-[0_0_30px_rgb(var(--neon) / 0.5)] active:scale-95"
               >
                 <span>VER PROYECTOS</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -54,7 +54,7 @@ export const Hero: React.FC = () => {
 
               <a
                 href="#skills"
-                className="inline-flex items-center gap-2 bg-dark-card hover:bg-dark-cardHover text-white px-5 sm:px-6 py-3 sm:py-3.5 border border-dark-border hover:border-neon font-mono text-xs uppercase tracking-wider transition-all duration-200 cut-corner-br"
+                className="col-span-2 inline-flex items-center gap-2 bg-dark-card hover:bg-dark-cardHover text-white px-5 sm:px-6 py-3 sm:py-3.5 border border-dark-border hover:border-neon font-mono text-xs uppercase tracking-wider transition-all duration-200 cut-corner-br"
               >
                 <Terminal className="w-4 h-4 text-neon" />
                 <span>HABILIDADES & STACK</span>
@@ -64,7 +64,7 @@ export const Hero: React.FC = () => {
                 href={PORTFOLIO_DATA.driver.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 sm:px-4 py-3 sm:py-3.5 text-zinc-400 hover:text-neon font-mono text-xs tracking-wider transition-colors"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-3 sm:py-3.5 border border-dark-border sm:border-0 text-zinc-400 hover:text-neon font-mono text-xs tracking-wider transition-colors"
                 title="GitHub"
               >
                 <GithubIcon className="w-4 h-4 text-neon" />
@@ -75,7 +75,7 @@ export const Hero: React.FC = () => {
                 href={PORTFOLIO_DATA.driver.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 sm:px-4 py-3 sm:py-3.5 text-zinc-400 hover:text-neon font-mono text-xs tracking-wider transition-colors"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-3 sm:py-3.5 border border-dark-border sm:border-0 text-zinc-400 hover:text-neon font-mono text-xs tracking-wider transition-colors"
                 title="LinkedIn"
               >
                 <LinkedinIcon className="w-4 h-4 text-neon" />

@@ -38,7 +38,7 @@ export const PodiumTimeline: React.FC = () => {
               </div>
 
               {/* CARD */}
-              <div className="bg-dark-card border border-dark-border group-hover:border-neon transition-all duration-300 p-4 sm:p-8 cut-corner-br group-hover:shadow-[0_0_30px_rgba(150, 120, 255,0.1)]">
+              <div className="bg-dark-card border border-dark-border group-hover:border-neon transition-all duration-300 p-4 sm:p-8 cut-corner-br group-hover:shadow-[0_0_30px_rgba(150,120,255,0.1)]">
                 
                 {/* Top Info */}
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-dark-border/60">

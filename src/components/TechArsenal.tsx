@@ -44,7 +44,7 @@ export const TechArsenal: React.FC = () => {
               onMouseEnter={() => sounds.playHover()}
               className={`px-5 py-3.5 font-mono text-xs uppercase tracking-wider transition-all duration-200 flex items-center gap-3 cut-corner-sm ${
                 activeSector === index
-                  ? 'bg-neon text-black font-bold shadow-[0_0_20px_rgba(150, 120, 255,0.3)]'
+                  ? 'bg-neon text-black font-bold shadow-[0_0_20px_rgba(150,120,255,0.3)]'
                   : 'bg-dark-card text-zinc-400 hover:text-white border border-dark-border'
               }`}
             >
@@ -72,7 +72,7 @@ export const TechArsenal: React.FC = () => {
               onMouseEnter={() => sounds.playHover()}
               className={`group bg-dark-card border p-6 cut-corner-br transition-all duration-300 flex flex-col justify-between ${
                 skill.highlight 
-                  ? 'border-neon/60 bg-dark-card/90 shadow-[0_0_25px_rgba(150, 120, 255,0.08)]' 
+                  ? 'border-neon/60 bg-dark-card/90 shadow-[0_0_25px_rgba(150,120,255,0.08)]' 
                   : 'border-dark-border hover:border-zinc-500'
               }`}
             >

@@ -182,7 +182,7 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
             <div className="relative w-full h-full flex items-center justify-center -translate-y-4">
               <svg 
                 viewBox="0 0 400 550" 
-                className="w-[95%] h-[118%] filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)] drop-shadow-[0_0_20px_rgba(150, 120, 255,0.3)] transition-transform duration-300"
+                className="w-[95%] h-[118%] filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)] drop-shadow-[0_0_20px_rgba(150,120,255,0.3)] transition-transform duration-300"
               >
                 <defs>
                   {/* Neon volt rim lighting gradient */}
@@ -271,7 +271,7 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
         {/* ======================================================== */}
         {/* Top-Right Floating Badge */}
         <div 
-          className="absolute -top-3 -right-3 z-40 bg-neon text-black font-syne font-black text-[10px] tracking-wider uppercase px-3 py-1.5 cut-corner-sm shadow-[0_0_20px_rgba(150, 120, 255,0.5)] flex items-center gap-1.5 transition-transform"
+          className="absolute -top-3 -right-3 z-40 bg-neon text-black font-syne font-black text-[10px] tracking-wider uppercase px-3 py-1.5 cut-corner-sm shadow-[0_0_20px_rgba(150,120,255,0.5)] flex items-center gap-1.5 transition-transform"
           style={{ transform: 'translateZ(50px)' }}
         >
           <Sparkles className="w-3.5 h-3.5 fill-black" />

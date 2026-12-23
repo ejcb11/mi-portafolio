@@ -168,7 +168,7 @@ export const SkillsCarousel: React.FC = () => {
                       onClick={() => api?.scrollTo(index)}
                       className={`h-full w-full overflow-hidden rounded-3xl cursor-pointer transition-shadow duration-500 ${
                         isActive
-                          ? 'shadow-[0_0_35px_rgba(150, 120, 255,0.22)] border-neon'
+                          ? 'shadow-[0_0_35px_rgba(150,120,255,0.22)] border-neon'
                           : 'border-dark-border hover:border-zinc-600'
                       }`}
                     >
@@ -239,7 +239,7 @@ export const SkillsCarousel: React.FC = () => {
                     className={cn(
                       'h-2 cursor-pointer rounded-full transition-all duration-300',
                       current === index
-                        ? 'w-8 bg-neon shadow-[0_0_12px_rgba(150, 120, 255,0.6)]'
+                        ? 'w-8 bg-neon shadow-[0_0_12px_rgba(150,120,255,0.6)]'
                         : 'w-2 bg-zinc-700 hover:bg-zinc-500'
                     )}
                     aria-label={`Ir a habilidad ${index + 1}`}

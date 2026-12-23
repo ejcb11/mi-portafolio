@@ -52,7 +52,7 @@ export const Projects: React.FC = () => {
                   onClick={() => openProjectModal(project)}
                   className={`relative group cursor-pointer overflow-hidden rounded-2xl border transition-[flex,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                     isActive
-                      ? 'flex-[3.8] lg:flex-[4.2] border-neon/70 shadow-[0_0_35px_rgba(150, 120, 255,0.18)]'
+                      ? 'flex-[3.8] lg:flex-[4.2] border-neon/70 shadow-[0_0_35px_rgba(150,120,255,0.18)]'
                       : 'flex-1 border-dark-border hover:border-zinc-500'
                   }`}
                 >
@@ -164,7 +164,7 @@ export const Projects: React.FC = () => {
                                 e.stopPropagation();
                                 openProjectModal(project);
                               }}
-                              className="px-5 py-2.5 bg-neon hover:bg-neon-hover text-black font-syne font-bold text-xs uppercase tracking-wider cut-corner-sm flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(150, 120, 255,0.3)] hover:scale-[1.02]"
+                              className="px-5 py-2.5 bg-neon hover:bg-neon-hover text-black font-syne font-bold text-xs uppercase tracking-wider cut-corner-sm flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(150,120,255,0.3)] hover:scale-[1.02]"
                             >
                               <span>INSPECCIONAR PROYECTO & DEMO</span>
                               <ArrowUpRight className="w-4 h-4" />
@@ -222,7 +222,7 @@ export const Projects: React.FC = () => {
                   }}
                   className={`relative rounded-2xl border overflow-hidden transition-colors duration-300 ${
                     isActive
-                      ? 'border-neon/70 shadow-[0_0_25px_rgba(150, 120, 255,0.15)]'
+                      ? 'border-neon/70 shadow-[0_0_25px_rgba(150,120,255,0.15)]'
                       : 'border-dark-border bg-dark-card'
                   }`}
                 >
@@ -317,7 +317,7 @@ export const Projects: React.FC = () => {
       {/* PROJECT INSPECTION MODAL */}
       {selectedProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-3xl bg-dark-card border border-neon/50 max-h-[92vh] overflow-y-auto cut-corner-tl-br shadow-[0_0_50px_rgba(150, 120, 255,0.2)]">
+          <div className="relative w-full max-w-3xl bg-dark-card border border-neon/50 max-h-[92vh] overflow-y-auto cut-corner-tl-br shadow-[0_0_50px_rgba(150,120,255,0.2)]">
             
             {/* Modal Header */}
             <div className="sticky top-0 bg-dark-card/95 backdrop-blur-md border-b border-dark-border p-4 sm:p-6 flex items-center justify-between z-20">

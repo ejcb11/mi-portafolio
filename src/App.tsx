@@ -12,6 +12,7 @@ import { PodiumTimeline } from './components/PodiumTimeline';
 import { ShowreelSection } from './components/ShowreelSection';
 import { Footer } from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
+import { ScrollExperience } from './components/ScrollExperience';
 
 export function App() {
   const [loading, setLoading] = useState(true);
@@ -26,12 +27,13 @@ export function App() {
 
       {/* Dynamic Top Navigation Bar */}
       <Navbar />
+      <ScrollExperience />
 
       <main>
         {/* Integrated Hero: Typography + 3D WebGL Core */}
         <Hero />
 
-        {/* Interactive 3D Wave Grid Field */}
+        {/* Real-time black hole shader */}
         <BlackHoleSection />
 
         {/* Tech ribbon ticker */}
