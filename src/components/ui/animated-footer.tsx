@@ -229,7 +229,7 @@ export function AnimatedFooter({
   const isDark = true;
 
   const cc = charColor ?? (isDark ? "#2b380f" : "#e6b093");
-  const hc = hoverColor ?? "#D2F532";
+  const hc = hoverColor ?? "#9678FF";
   const hcc = hoverCharColor ?? (isDark ? "#080809" : "#ffffff");
 
   // Live-tunable values read inside the animation loop, so tweaking a color or

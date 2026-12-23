@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Preloader } from './components/Preloader';
 import { Hero } from './components/Hero';
-import { WaveGridSection } from './components/WaveGridSection';
+import { BlackHoleSection } from './components/BlackHoleSection';
 import { MarqueeTicker } from './components/MarqueeTicker';
 import { PerspectiveScroll } from './components/PerspectiveScroll';
 import { TelemetryStats } from './components/TelemetryStats';
@@ -32,7 +32,7 @@ export function App() {
         <Hero />
 
         {/* Interactive 3D Wave Grid Field */}
-        <WaveGridSection />
+        <BlackHoleSection />
 
         {/* Tech ribbon ticker */}
         <MarqueeTicker />

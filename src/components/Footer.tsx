@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
           background="#080809"
           textColor="#191a22"
           charColor="#222c0d"
-          hoverColor="#D2F532"
+          hoverColor="#9678FF"
           hoverCharColor="#080809"
           columns={typeof window !== 'undefined' && window.innerWidth < 768 ? 48 : 80}
           rootMargin="200px 0px 100px 0px"
@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
           
           {/* LOGO & CALLSIGN */}
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(210,245,50,0.2)] border border-dark-border hover:border-neon transition-all">
+            <div className="w-12 h-12 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(150, 120, 255,0.2)] border border-dark-border hover:border-neon transition-all">
               <BrandLogo className="w-full h-full" />
             </div>
             <div>

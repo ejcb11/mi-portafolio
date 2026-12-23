@@ -26,7 +26,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {/* Left Bracket < in Volt Neon */}
       <path 
         d="M28 32 L16 50 L28 68" 
-        stroke="#D2F532" 
+        stroke="rgb(var(--neon))" 
         strokeWidth="11" 
         strokeLinecap="round" 
         strokeLinejoin="round" 
@@ -42,7 +42,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {/* Right Slash / in Volt Neon */}
       <path 
         d="M72 32 L84 68" 
-        stroke="#D2F532" 
+        stroke="rgb(var(--neon))" 
         strokeWidth="11" 
         strokeLinecap="round" 
       />

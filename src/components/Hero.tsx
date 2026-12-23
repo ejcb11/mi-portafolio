@@ -11,7 +11,7 @@ export const Hero: React.FC = () => {
       <div
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[550px] pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(210, 245, 50, 0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgb(var(--neon) / 0.08) 0%, transparent 70%)',
         }}
       />
       <div
@@ -46,7 +46,7 @@ export const Hero: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-4">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-3 bg-neon hover:bg-neon-hover text-black px-6 sm:px-7 py-3 sm:py-3.5 font-syne font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 cut-corner-br hover:shadow-[0_0_30px_rgba(210,245,50,0.5)] active:scale-95"
+                className="group inline-flex items-center gap-3 bg-neon hover:bg-neon-hover text-black px-6 sm:px-7 py-3 sm:py-3.5 font-syne font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 cut-corner-br hover:shadow-[0_0_30px_rgb(var(--neon) / 0.5)] active:scale-95"
               >
                 <span>VER PROYECTOS</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -110,7 +110,7 @@ export const Hero: React.FC = () => {
               <div
                 className="absolute w-[280px] sm:w-[440px] h-[280px] sm:h-[440px] rounded-full"
                 style={{
-                  background: 'radial-gradient(circle at center, rgba(210, 245, 50, 0.07) 0%, transparent 70%)',
+                  background: 'radial-gradient(circle at center, rgb(var(--neon) / 0.07) 0%, transparent 70%)',
                 }}
               />
             </div>

@@ -15,7 +15,7 @@ export const WaveGridSection: React.FC = () => {
     <section className="relative w-full h-[460px] sm:h-[580px] lg:h-[700px] bg-dark-bg border-b border-dark-border overflow-hidden select-none">
       <WaveGridBackground
         colorBase="#0c0d12"
-        colorHigh="#D2F532"
+        colorHigh="#9678FF"
         waveAmplitude={isMobile ? 0.35 : 0.45}
         waveSpeed={isMobile ? 4.5 : 6.0}
         waveFrequency={1.2}

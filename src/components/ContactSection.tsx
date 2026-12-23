@@ -44,7 +44,7 @@ export const ContactSection: React.FC = () => {
         particleCount: 50,
         spread: 60,
         origin: { y: 0.8 },
-        colors: ['#D2F532', '#ffffff', '#22c55e']
+        colors: ['#9678FF', '#ffffff', '#22c55e']
       });
     } catch {}
 
@@ -64,7 +64,7 @@ export const ContactSection: React.FC = () => {
           particleCount: 80,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ['#D2F532', '#ffffff']
+          colors: ['#9678FF', '#ffffff']
         });
       } catch {}
 
@@ -113,7 +113,7 @@ export const ContactSection: React.FC = () => {
               <button
                 onClick={handleCopyEmail}
                 onMouseEnter={() => sounds.playHover()}
-                className="w-full py-3.5 bg-neon hover:bg-neon-hover text-black font-syne font-bold text-xs uppercase tracking-wider cut-corner-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(210,245,50,0.3)] active:scale-95"
+                className="w-full py-3.5 bg-neon hover:bg-neon-hover text-black font-syne font-bold text-xs uppercase tracking-wider cut-corner-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(150, 120, 255,0.3)] active:scale-95"
               >
                 {copied ? (
                   <>
@@ -240,7 +240,7 @@ export const ContactSection: React.FC = () => {
                 className={`w-full py-4 font-syne font-extrabold text-sm uppercase tracking-wider cut-corner-sm flex items-center justify-center gap-2 transition-all ${
                   formStatus === 'sent'
                     ? 'bg-green-500 text-black'
-                    : 'bg-white hover:bg-neon text-black hover:shadow-[0_0_25px_rgba(210,245,50,0.5)]'
+                    : 'bg-white hover:bg-neon text-black hover:shadow-[0_0_25px_rgba(150, 120, 255,0.5)]'
                 }`}
               >
                 {formStatus === 'sending' && (

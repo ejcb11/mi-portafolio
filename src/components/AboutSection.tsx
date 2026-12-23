@@ -27,7 +27,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* MANIFESTO QUOTE */}
-        <div className="bg-gradient-to-r from-dark-card via-dark-surface to-dark-card border-l-4 border-neon p-8 sm:p-12 mb-16 cut-corner-br shadow-[0_0_40px_rgba(210,245,50,0.06)]">
+        <div className="bg-gradient-to-r from-dark-card via-dark-surface to-dark-card border-l-4 border-neon p-8 sm:p-12 mb-16 cut-corner-br shadow-[0_0_40px_rgba(150, 120, 255,0.06)]">
           <p className="font-syne font-extrabold text-2xl sm:text-3xl md:text-4xl text-white uppercase tracking-tight leading-snug mb-4">
             "{PORTFOLIO_DATA.quotes[0].quote}"
           </p>

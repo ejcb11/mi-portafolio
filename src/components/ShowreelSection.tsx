@@ -174,7 +174,7 @@ export const ShowreelSection: React.FC = () => {
     const H = canvas.height;
     const DURATION = 15.0;
 
-    const COL_NEON = '#D2F532';
+    const COL_NEON = '#9678FF';
     const COL_BLACK = '#080809';
     const COL_DARK = '#121318';
     const COL_WHITE = '#FFFFFF';

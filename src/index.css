@@ -30,7 +30,7 @@
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #D2F532;
+    background: rgb(var(--neon));
   }
 }
 
@@ -43,7 +43,7 @@
 }
 
 .bg-dots-pattern {
-  background-image: radial-gradient(rgba(210, 245, 50, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(var(--neon) / 0.15) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -62,11 +62,11 @@
 
 /* Neon glow filters */
 .text-neon-glow {
-  text-shadow: 0 0 15px rgba(210, 245, 50, 0.4), 0 0 35px rgba(210, 245, 50, 0.2);
+  text-shadow: 0 0 15px rgb(var(--neon) / 0.4), 0 0 35px rgb(var(--neon) / 0.2);
 }
 
 .box-neon-glow {
-  box-shadow: 0 0 25px rgba(210, 245, 50, 0.18), inset 0 0 15px rgba(210, 245, 50, 0.05);
+  box-shadow: 0 0 25px rgb(var(--neon) / 0.18), inset 0 0 15px rgb(var(--neon) / 0.05);
 }
 
 /* Carbon fiber style subtle pattern */
@@ -176,3 +176,11 @@
   }
 }
 
+
+/* Accent palette: every "neon" utility reads these channels. */
+:root {
+  --neon: 150 120 255;
+  --neon-hover: 178 154 255;
+  --neon-dim: 84 66 150;
+  --neon-tint: 236 230 255;
+}

@@ -9,7 +9,7 @@ export const DesignLab: React.FC = () => {
   const [selectedVariant, setSelectedVariant] = useState<'primary' | 'outline' | 'chamfer'>('primary');
 
   const themes = [
-    { id: 'neon', name: 'VOLT NEON (LN4)', hex: '#D2F532', bg: 'bg-[#D2F532]', text: 'text-[#D2F532]', border: 'border-[#D2F532]' },
+    { id: 'neon', name: 'VOLT NEON (LN4)', hex: '#9678FF', bg: 'bg-[#9678FF]', text: 'text-[#9678FF]', border: 'border-[#9678FF]' },
     { id: 'cyan', name: 'CYAN AERO', hex: '#00F0FF', bg: 'bg-[#00F0FF]', text: 'text-[#00F0FF]', border: 'border-[#00F0FF]' },
     { id: 'orange', name: 'PAPAYA RACING', hex: '#FF6B00', bg: 'bg-[#FF6B00]', text: 'text-[#FF6B00]', border: 'border-[#FF6B00]' },
     { id: 'mono', name: 'PURE BRUTALIST', hex: '#FFFFFF', bg: 'bg-[#FFFFFF]', text: 'text-[#FFFFFF]', border: 'border-[#FFFFFF]' },

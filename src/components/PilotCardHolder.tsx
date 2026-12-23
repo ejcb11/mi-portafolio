@@ -157,7 +157,7 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
           className="absolute inset-0 pointer-events-none rounded-2xl z-20 transition-opacity duration-300"
           style={{
             opacity: glarePos.opacity,
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(210, 245, 50, 0.35) 0%, rgba(0, 240, 255, 0.15) 30%, transparent 70%)`,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(150, 120, 255, 0.35) 0%, rgba(0, 240, 255, 0.15) 30%, transparent 70%)`,
             transform: 'translateZ(10px)',
             mixBlendMode: 'screen',
           }}
@@ -182,14 +182,14 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
             <div className="relative w-full h-full flex items-center justify-center -translate-y-4">
               <svg 
                 viewBox="0 0 400 550" 
-                className="w-[95%] h-[118%] filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)] drop-shadow-[0_0_20px_rgba(210,245,50,0.3)] transition-transform duration-300"
+                className="w-[95%] h-[118%] filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)] drop-shadow-[0_0_20px_rgba(150, 120, 255,0.3)] transition-transform duration-300"
               >
                 <defs>
                   {/* Neon volt rim lighting gradient */}
                   <linearGradient id="neonRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#D2F532" stopOpacity="0.9" />
+                    <stop offset="0%" stopColor="#9678FF" stopOpacity="0.9" />
                     <stop offset="40%" stopColor="#00F0FF" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#D2F532" stopOpacity="0.1" />
+                    <stop offset="100%" stopColor="#9678FF" stopOpacity="0.1" />
                   </linearGradient>
 
                   {/* Dark matte body gradient */}
@@ -201,13 +201,13 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
 
                   {/* Headphone glow */}
                   <radialGradient id="earcupGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#D2F532" stopOpacity="0.8" />
+                    <stop offset="0%" stopColor="#9678FF" stopOpacity="0.8" />
                     <stop offset="100%" stopColor="#111" stopOpacity="0.9" />
                   </radialGradient>
                 </defs>
 
                 {/* Cybernetic Aura Halo behind head */}
-                <circle cx="200" cy="155" r="95" fill="none" stroke="#D2F532" strokeWidth="1.5" strokeDasharray="4 8" opacity="0.35" className="animate-spin-slow" style={{ transformOrigin: '200px 155px' }} />
+                <circle cx="200" cy="155" r="95" fill="none" stroke="#9678FF" strokeWidth="1.5" strokeDasharray="4 8" opacity="0.35" className="animate-spin-slow" style={{ transformOrigin: '200px 155px' }} />
                 <circle cx="200" cy="155" r="75" fill="none" stroke="#00F0FF" strokeWidth="1" opacity="0.2" />
 
                 {/* Upper Torso & Shoulders (athletic / motorsport hoodie silhouette) */}
@@ -219,8 +219,8 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
                 />
 
                 {/* Collar & Tech Zipper Detail */}
-                <path d="M 175 250 L 200 330 L 225 250" fill="none" stroke="#D2F532" strokeWidth="2.5" opacity="0.8" />
-                <path d="M 200 330 L 200 480" fill="none" stroke="#D2F532" strokeWidth="1.5" strokeDasharray="6 4" opacity="0.6" />
+                <path d="M 175 250 L 200 330 L 225 250" fill="none" stroke="#9678FF" strokeWidth="2.5" opacity="0.8" />
+                <path d="M 200 330 L 200 480" fill="none" stroke="#9678FF" strokeWidth="1.5" strokeDasharray="6 4" opacity="0.6" />
 
                 {/* Neck */}
                 <path d="M 178 248 C 178 220 182 205 185 190 L 215 190 C 218 205 222 220 222 248 Z" fill="#1b1d24" stroke="url(#neonRim)" strokeWidth="1" />
@@ -237,9 +237,9 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
                 <path 
                   d="M 168 135 C 175 125 190 120 200 120 C 210 120 225 125 232 135 C 235 142 225 150 200 150 C 175 150 165 142 168 135 Z" 
                   fill="#08080A" 
-                  stroke="#D2F532" 
+                  stroke="#9678FF" 
                   strokeWidth="2.5" 
-                  className="filter drop-shadow-[0_0_10px_#D2F532]"
+                  className="filter drop-shadow-[0_0_10px_#9678FF]"
                 />
                 {/* Visor HUD reflection line */}
                 <path d="M 175 132 L 225 132" stroke="#00F0FF" strokeWidth="1.5" opacity="0.8" />
@@ -247,19 +247,19 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
                 {/* High-End Studio / Track Headphones */}
                 {/* Headband */}
                 <path d="M 152 145 C 150 80 180 50 200 50 C 220 50 250 80 248 145" fill="none" stroke="#333745" strokeWidth="9" strokeLinecap="round" />
-                <path d="M 152 145 C 150 80 180 50 200 50 C 220 50 250 80 248 145" fill="none" stroke="#D2F532" strokeWidth="2" strokeDasharray="8 6" />
+                <path d="M 152 145 C 150 80 180 50 200 50 C 220 50 250 80 248 145" fill="none" stroke="#9678FF" strokeWidth="2" strokeDasharray="8 6" />
 
                 {/* Left Earcup */}
-                <ellipse cx="152" cy="145" rx="14" ry="24" fill="url(#earcupGlow)" stroke="#D2F532" strokeWidth="2" />
+                <ellipse cx="152" cy="145" rx="14" ry="24" fill="url(#earcupGlow)" stroke="#9678FF" strokeWidth="2" />
                 <circle cx="152" cy="145" r="5" fill="#08080a" />
 
                 {/* Right Earcup */}
-                <ellipse cx="248" cy="145" rx="14" ry="24" fill="url(#earcupGlow)" stroke="#D2F532" strokeWidth="2" />
+                <ellipse cx="248" cy="145" rx="14" ry="24" fill="url(#earcupGlow)" stroke="#9678FF" strokeWidth="2" />
                 <circle cx="248" cy="145" r="5" fill="#08080a" />
 
                 {/* Chest Racing Patch with Call-Sign "ED01" */}
-                <rect x="150" y="360" width="100" height="42" rx="4" fill="#0a0b0e" stroke="#D2F532" strokeWidth="1.5" />
-                <text x="200" y="386" fontFamily="sans-serif" fontWeight="900" fontSize="16" fill="#D2F532" textAnchor="middle" letterSpacing="2">ED // 01</text>
+                <rect x="150" y="360" width="100" height="42" rx="4" fill="#0a0b0e" stroke="#9678FF" strokeWidth="1.5" />
+                <text x="200" y="386" fontFamily="sans-serif" fontWeight="900" fontSize="16" fill="#9678FF" textAnchor="middle" letterSpacing="2">ED // 01</text>
                 <text x="200" y="396" fontFamily="monospace" fontSize="7" fill="#888" textAnchor="middle" letterSpacing="1">DESIGN & DEV</text>
               </svg>
             </div>
@@ -271,7 +271,7 @@ export const PilotCardHolder: React.FC<PilotCardHolderProps> = ({
         {/* ======================================================== */}
         {/* Top-Right Floating Badge */}
         <div 
-          className="absolute -top-3 -right-3 z-40 bg-neon text-black font-syne font-black text-[10px] tracking-wider uppercase px-3 py-1.5 cut-corner-sm shadow-[0_0_20px_rgba(210,245,50,0.5)] flex items-center gap-1.5 transition-transform"
+          className="absolute -top-3 -right-3 z-40 bg-neon text-black font-syne font-black text-[10px] tracking-wider uppercase px-3 py-1.5 cut-corner-sm shadow-[0_0_20px_rgba(150, 120, 255,0.5)] flex items-center gap-1.5 transition-transform"
           style={{ transform: 'translateZ(50px)' }}
         >
           <Sparkles className="w-3.5 h-3.5 fill-black" />

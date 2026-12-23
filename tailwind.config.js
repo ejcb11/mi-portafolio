@@ -9,11 +9,11 @@ export default {
     extend: {
       colors: {
         neon: {
-          DEFAULT: '#D2F532',
-          hover: '#b8dc1c',
-          glow: 'rgba(210, 245, 50, 0.4)',
-          dim: '#859c20',
-          tint: '#f4ffd0',
+          DEFAULT: 'rgb(var(--neon) / <alpha-value>)',
+          hover: 'rgb(var(--neon-hover) / <alpha-value>)',
+          glow: 'rgb(var(--neon) / 0.4)',
+          dim: 'rgb(var(--neon-dim) / <alpha-value>)',
+          tint: 'rgb(var(--neon-tint) / <alpha-value>)',
         },
         dark: {
           bg: '#080809',

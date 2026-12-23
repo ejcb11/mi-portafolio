@@ -83,7 +83,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         {/* Progress Bar */}
         <div className="w-full max-w-md h-1.5 bg-dark-card border border-dark-border mt-6 relative overflow-hidden rounded-full">
           <div
-            className="h-full bg-neon transition-all duration-100 ease-out shadow-[0_0_15px_#D2F532]"
+            className="h-full bg-neon transition-all duration-100 ease-out shadow-[0_0_15px_#9678FF]"
             style={{ width: `${progress}%` }}
           />
         </div>

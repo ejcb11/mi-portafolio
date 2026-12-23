@@ -73,6 +73,8 @@ const buildStudioEnvironment = (renderer: THREE.WebGLRenderer) => {
   const studio = new THREE.Scene();
   studio.background = new THREE.Color(0x101114);
   const disposables: { dispose: () => void }[] = [];
+  const channels = getComputedStyle(document.documentElement).getPropertyValue('--neon').trim().split(/\s+/);
+  const accent = new THREE.Color(`rgb(${channels.join(',')})`).getHex();
 
   const panel = (
     color: number,
@@ -91,8 +93,8 @@ const buildStudioEnvironment = (renderer: THREE.WebGLRenderer) => {
   };
 
   panel(0xffffff, 7, [12, 6], [0, 8, 3]);
-  panel(0xd2f532, 10, [3, 10], [-8, 1, 3]);
-  panel(0xd2f532, 5, [8, 1.5], [3, -7, 5]);
+  panel(accent, 10, [3, 10], [-8, 1, 3]);
+  panel(accent, 5, [8, 1.5], [3, -7, 5]);
   panel(0x5a8cff, 6, [3, 9], [8, 0, -2]);
   panel(0xffffff, 3, [5, 5], [3, 3, 9]);
   panel(0xffffff, 2.5, [12, 3], [0, -2, -9]);
