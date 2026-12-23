@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 const SAMPLES = 480;
 const NECK = 260;
 const PINCH = 180;
+const SEGMENTS = 36;
 
 /**
  * A drop of liquid chrome that stretches out of the hero figure, pinches off and falls down the
@@ -17,16 +18,22 @@ export const ChromeThread: React.FC = () => {
     const main = svg?.parentElement;
     if (!svg || !main) return;
 
-    const strokes = Array.from(svg.querySelectorAll<SVGPathElement>('path'));
-    const head = svg.querySelector<SVGGElement>('[data-thread-head]');
-    const measure = strokes[0];
-    if (!measure || !head) return;
+    const measure = svg.querySelector<SVGPathElement>('[data-thread-route]');
+    const glintPath = svg.querySelector<SVGPathElement>('[data-thread-glint]');
+    const shapes = Array.from(svg.querySelectorAll<SVGPathElement>('[data-thread-shape]'));
+    const beads = Array.from(svg.querySelectorAll<SVGCircleElement>('[data-thread-bead]'));
+    if (!measure || !glintPath) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let table: { y: number; length: number }[] = [];
     let totalLength = 0;
     let startY = 0;
     let drop = 0;
+    let headRadius = 0;
+    let stretch = 1;
+    let stretchVelocity = 0;
+    let agitation = 0;
+    let phase = 0;
     let current = 0;
     let frame = 0;
 
@@ -37,8 +44,8 @@ export const ChromeThread: React.FC = () => {
       const viewport = window.innerHeight;
       const narrow = width < 640;
       const edge = narrow ? 0.1 : 0.06;
-      const thickness = narrow ? 5 : 11;
-      drop = narrow ? 110 : 190;
+      headRadius = narrow ? 9 : 15;
+      drop = narrow ? 120 : 200;
 
       const source = main.querySelector<HTMLElement>('[data-thread-source]');
       const sourceRect = source?.getBoundingClientRect();
@@ -74,9 +81,7 @@ export const ChromeThread: React.FC = () => {
 
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
       svg.style.height = `${height}px`;
-      svg.style.setProperty('--thread-width', `${thickness}px`);
-      head.style.setProperty('--thread-head', `${thickness * 1.25}px`);
-      strokes.forEach((stroke) => stroke.setAttribute('d', d));
+      measure.setAttribute('d', d);
 
       totalLength = measure.getTotalLength();
       table = [];
@@ -113,31 +118,98 @@ export const ChromeThread: React.FC = () => {
 
     const draw = () => {
       // The strand stretches out of the figure up to NECK, then pinches off: its tail leaves the
-      // figure and the strand contracts into a falling drop of length `drop`.
+      // figure and the strand contracts into a falling drop of length `drop * stretch`.
       const pinch = Math.min(Math.max((current - NECK) / PINCH, 0), 1);
-      const visible = Math.min(current, drop + (NECK - drop) * (1 - pinch) ** 2);
+      const free = drop * stretch;
+      const visible = Math.min(current, free + (NECK - free) * (1 - pinch) ** 2);
       const tail = current - visible;
-      strokes.forEach((stroke) => {
-        stroke.style.strokeDasharray = `${visible} ${totalLength}`;
-        stroke.style.strokeDashoffset = `${-tail}`;
+      if (visible < 2) {
+        shapes.forEach((shape) => shape.setAttribute('d', ''));
+        beads.forEach((bead) => bead.setAttribute('r', '0'));
+        return;
+      }
+
+      // Volume is kept: a stretched drop gets thinner, a squashed one fatter.
+      const radius = headRadius / Math.sqrt(stretch);
+      const left: string[] = [];
+      const right: string[] = [];
+      const glint: string[] = [];
+      let previous = measure.getPointAtLength(tail);
+      let lastRadius = radius;
+      for (let i = 0; i <= SEGMENTS; i++) {
+        const u = i / SEGMENTS;
+        const point = measure.getPointAtLength(tail + visible * u);
+        const next = i < SEGMENTS ? measure.getPointAtLength(tail + visible * (u + 1 / SEGMENTS)) : point;
+        const tx = next.x - previous.x;
+        const ty = next.y - previous.y;
+        const norm = Math.hypot(tx, ty) || 1;
+        const nx = -ty / norm;
+        const ny = tx / norm;
+
+        // Attached: wide root melting out of the figure, thin neck, heavy tip.
+        const attached = 1.5 * (1 - u) ** 3 + 0.2 + 0.8 * u ** 4;
+        // Free: teardrop tapering to a point at the tail.
+        const teardrop = 0.08 + 0.92 * u ** 1.7;
+        const ripple = 1 + 0.22 * agitation * Math.sin(u * 9 - phase) * (1 - u * 0.5);
+        const r = radius * (attached + (teardrop - attached) * pinch) * ripple;
+
+        left.push(`${(point.x + nx * r).toFixed(1)} ${(point.y + ny * r).toFixed(1)}`);
+        right.push(`${(point.x - nx * r).toFixed(1)} ${(point.y - ny * r).toFixed(1)}`);
+        if (u > 0.3) {
+          glint.push(`${(point.x + nx * r * 0.45).toFixed(1)} ${(point.y + ny * r * 0.45).toFixed(1)}`);
+        }
+        previous = point;
+        lastRadius = r;
+      }
+
+      const cap = lastRadius.toFixed(1);
+      const outline = `M ${left.join(' L ')} A ${cap} ${cap} 0 0 0 ${right[SEGMENTS]} L ${right
+        .reverse()
+        .join(' L ')} Z`;
+      shapes.forEach((shape) => shape.setAttribute('d', outline));
+      glintPath.setAttribute('d', glint.length > 1 ? `M ${glint.join(' L ')}` : '');
+      glintPath.style.strokeWidth = `${radius * 0.16}px`;
+
+      // Beads shed by the tail once the drop is free; they merge back while it is attached.
+      beads.forEach((bead, i) => {
+        const at = tail - radius * (3.2 + i * 3.4) * (0.6 + 0.4 * stretch);
+        const size = pinch * radius * (0.34 - i * 0.12) * (1 + 0.3 * agitation * Math.sin(phase + i * 2));
+        if (at <= 0 || size <= 0) {
+          bead.setAttribute('r', '0');
+          return;
+        }
+        const point = measure.getPointAtLength(at);
+        bead.setAttribute('cx', point.x.toFixed(1));
+        bead.setAttribute('cy', point.y.toFixed(1));
+        bead.setAttribute('r', size.toFixed(1));
       });
-      const tip = measure.getPointAtLength(current);
-      head.setAttribute('transform', `translate(${tip.x} ${tip.y})`);
-      head.style.opacity = current > 4 ? '1' : '0';
     };
 
     const tick = () => {
-      const target = targetLength();
-      const delta = target - current;
-      if (reducedMotion || Math.abs(delta) < 0.5) {
-        current = target;
+      const delta = targetLength() - current;
+      const step = reducedMotion ? delta : delta * 0.14;
+      current += step;
+
+      if (reducedMotion) {
         draw();
         frame = 0;
         return;
       }
-      current += delta * 0.14;
+
+      // Underdamped spring: the drop stretches with speed and squashes back when it stops.
+      const speed = Math.min(Math.abs(step) / 34, 1);
+      stretchVelocity = (stretchVelocity + (1 + speed * 0.9 - stretch) * 0.16) * 0.8;
+      stretch += stretchVelocity;
+      agitation += (Math.max(speed, Math.min(Math.abs(stretchVelocity) * 12, 1)) - agitation) * 0.12;
+      phase += 0.22;
       draw();
-      frame = requestAnimationFrame(tick);
+
+      const settled =
+        Math.abs(delta) < 0.5 &&
+        Math.abs(stretch - 1) < 0.004 &&
+        Math.abs(stretchVelocity) < 0.002 &&
+        agitation < 0.02;
+      frame = settled ? 0 : requestAnimationFrame(tick);
     };
 
     const handleScroll = () => {
@@ -178,13 +250,12 @@ export const ChromeThread: React.FC = () => {
           <stop offset="1" stopColor="#0c0b12" />
         </radialGradient>
       </defs>
-      <path className="chrome-thread-shadow" />
-      <path className="chrome-thread-rim" />
-      <path className="chrome-thread-body" stroke="url(#chrome-thread-body)" />
-      <path className="chrome-thread-glint" />
-      <g data-thread-head style={{ opacity: 0 }}>
-        <circle className="chrome-thread-drop" fill="url(#chrome-thread-drop)" />
-      </g>
+      <path data-thread-route fill="none" stroke="none" />
+      <path data-thread-shape className="chrome-thread-shadow" />
+      <path data-thread-shape className="chrome-thread-body" fill="url(#chrome-thread-body)" />
+      <path data-thread-glint className="chrome-thread-glint" />
+      <circle data-thread-bead className="chrome-thread-bead" fill="url(#chrome-thread-drop)" />
+      <circle data-thread-bead className="chrome-thread-bead" fill="url(#chrome-thread-drop)" />
     </svg>
   );
 };

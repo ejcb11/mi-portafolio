@@ -202,38 +202,24 @@
   filter: none;
 }
 
-/* Liquid chrome strand (geometry and draw progress come from ChromeThread). */
-.chrome-thread path {
-  fill: none;
-  stroke-linecap: round;
+/* Liquid chrome drop (its outline is rebuilt every frame by ChromeThread). */
+.chrome-thread-shadow {
+  fill: rgb(0 0 0 / 0.45);
+  transform: translate(5px, 8px);
+}
+
+.chrome-thread-body,
+.chrome-thread-bead {
+  stroke: #0c0b12;
+  stroke-width: 1.5px;
   stroke-linejoin: round;
 }
 
-.chrome-thread-shadow {
-  stroke: rgb(0 0 0 / 0.45);
-  stroke-width: calc(var(--thread-width) * 1.2);
-  transform: translate(4px, 7px);
-}
-
-.chrome-thread-rim {
-  stroke: #0c0b12;
-  stroke-width: var(--thread-width);
-}
-
-.chrome-thread-body {
-  stroke-width: calc(var(--thread-width) * 0.78);
-}
-
 .chrome-thread-glint {
+  fill: none;
   stroke: rgb(255 255 255 / 0.85);
-  stroke-width: calc(var(--thread-width) * 0.16);
-  transform: translate(calc(var(--thread-width) * -0.2), calc(var(--thread-width) * -0.1));
-}
-
-.chrome-thread-drop {
-  r: var(--thread-head);
-  stroke: #0c0b12;
-  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (max-width: 639px) {
