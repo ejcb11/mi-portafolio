@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowDown, Terminal, ChevronRight } from 'lucide-react';
 import { Hero3D } from './Hero3D';
 import { PORTFOLIO_DATA } from '../utils/portfolioData';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from './Icons';
 
 export const Hero: React.FC = () => {
   return (
@@ -80,6 +80,28 @@ export const Hero: React.FC = () => {
               >
                 <LinkedinIcon className="w-4 h-4 text-neon" />
                 <span>LINKEDIN</span>
+              </a>
+
+              <a
+                href={PORTFOLIO_DATA.driver.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-3 sm:py-3.5 border border-dark-border sm:border-0 text-zinc-400 hover:text-neon font-mono text-xs tracking-wider transition-colors"
+                title="X"
+              >
+                <TwitterIcon className="w-4 h-4 text-neon" />
+                <span>X</span>
+              </a>
+
+              <a
+                href={PORTFOLIO_DATA.driver.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-3 sm:py-3.5 border border-dark-border sm:border-0 text-zinc-400 hover:text-neon font-mono text-xs tracking-wider transition-colors"
+                title="Instagram"
+              >
+                <InstagramIcon className="w-4 h-4 text-neon" />
+                <span>INSTAGRAM</span>
               </a>
             </div>
 

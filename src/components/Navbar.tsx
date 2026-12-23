@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../utils/portfolioData';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from './Icons';
 import { BrandLogo } from './BrandLogo';
 
 export const Navbar: React.FC = () => {
@@ -147,6 +147,28 @@ export const Navbar: React.FC = () => {
               <LinkedinIcon className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
 
+            <a
+              href={PORTFOLIO_DATA.driver.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X de Eduardo Contreras"
+              title="X"
+              className="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
+            >
+              <TwitterIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+            </a>
+
+            <a
+              href={PORTFOLIO_DATA.driver.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Eduardo Contreras"
+              title="Instagram"
+              className="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon transition-all duration-200 cut-corner-sm items-center justify-center hover:shadow-[0_0_20px_rgba(150,120,255,0.4)] active:scale-95"
+            >
+              <InstagramIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+            </a>
+
             {/* Mobile menu trigger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -205,6 +227,28 @@ export const Navbar: React.FC = () => {
               >
                 <LinkedinIcon className="w-4 h-4" />
                 <span>LINKEDIN</span>
+              </a>
+
+              <a
+                href={PORTFOLIO_DATA.driver.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2.5 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border font-syne font-bold text-xs uppercase tracking-wider cut-corner-sm flex items-center justify-center gap-2 transition-all"
+              >
+                <TwitterIcon className="w-4 h-4" />
+                <span>X</span>
+              </a>
+
+              <a
+                href={PORTFOLIO_DATA.driver.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2.5 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border font-syne font-bold text-xs uppercase tracking-wider cut-corner-sm flex items-center justify-center gap-2 transition-all"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                <span>INSTAGRAM</span>
               </a>
             </div>
           </div>

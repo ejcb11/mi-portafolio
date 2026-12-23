@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUp, MapPin, ShieldCheck } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../utils/portfolioData';
 import { AnimatedFooter } from './ui/animated-footer';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from './Icons';
 import { BrandLogo } from './BrandLogo';
 
 export const Footer: React.FC = () => {
@@ -73,6 +73,28 @@ export const Footer: React.FC = () => {
             >
               <LinkedinIcon className="w-4 h-4 text-neon group-hover:text-black transition-colors" />
               <span>LINKEDIN</span>
+            </a>
+
+            <a
+              href={PORTFOLIO_DATA.driver.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X de Eduardo Contreras"
+              className="px-4 py-2.5 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon font-mono text-xs uppercase tracking-wider transition-all cut-corner-sm flex items-center gap-2 group shadow-sm"
+            >
+              <TwitterIcon className="w-4 h-4 text-neon group-hover:text-black transition-colors" />
+              <span>X</span>
+            </a>
+
+            <a
+              href={PORTFOLIO_DATA.driver.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Eduardo Contreras"
+              className="px-4 py-2.5 bg-dark-card hover:bg-neon hover:text-black text-white border border-dark-border hover:border-neon font-mono text-xs uppercase tracking-wider transition-all cut-corner-sm flex items-center gap-2 group shadow-sm"
+            >
+              <InstagramIcon className="w-4 h-4 text-neon group-hover:text-black transition-colors" />
+              <span>INSTAGRAM</span>
             </a>
 
             <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-dark-surface border border-dark-border font-mono text-xs text-zinc-400 rounded-lg">

@@ -57,6 +57,8 @@ export const PORTFOLIO_DATA = deepFreeze({
     email: decodeProtectedString("PzA5OGhqamwaPTc7MzZ0OTU3"),
     github: "https://github.com/ejcb11",
     linkedin: "https://www.linkedin.com/in/eduardo-contreras-dev/",
+    x: "https://x.com/_ejcb_dev",
+    instagram: "https://www.instagram.com/_ejcb_/",
     englishLevel: "Nivel B1 (Intermedio)",
   },
 
