@@ -240,4 +240,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  /* The ticker no longer moves, so let its clipped items be reached by scrolling. */
+  .marquee-viewport {
+    overflow-x: auto;
+  }
 }
